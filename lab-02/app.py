@@ -1,16 +1,18 @@
-from flask import Flask, render_template, request, json
+
+from flask import Flask, render_template, request
+from markupsafe import escape
 from cipher.caesar import CaesarCipher
 
 app = Flask(__name__)
 
 
-# Router routes for home page
+# HOME PAGE
 @app.route("/")
 def home():
     return render_template('index.html')
 
 
-# Router routes for Caesar Cipher
+# CAESAR CIPHER
 @app.route("/caesar")
 def caesar():
     return render_template('caesar.html')
@@ -24,7 +26,11 @@ def caesar_encrypt():
     Caesar = CaesarCipher()
     encrypted_text = Caesar.encrypt_text(text, key)
 
-    return f"text: {text}<br/>key: {key}<br/>encrypted text: {encrypted_text}"
+    return (
+        f"text: {escape(text)}<br/>"
+        f"key: {key}<br/>"
+        f"encrypted text: {escape(encrypted_text)}"
+    )
 
 
 @app.route("/decrypt", methods=["POST"])
@@ -35,7 +41,11 @@ def caesar_decrypt():
     Caesar = CaesarCipher()
     decrypted_text = Caesar.decrypt_text(text, key)
 
-    return f"text: {text}<br/>key: {key}<br/>decrypted text: {decrypted_text}"
+    return (
+        f"text: {escape(text)}<br/>"
+        f"key: {key}<br/>"
+        f"decrypted text: {escape(decrypted_text)}"
+    )
 
 
 # Main function
