@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+  <class>MainWindow</class>
+  <widget class="QMainWindow" name="MainWindow">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>500</width>
+        <height>330</height>
+      </rect>
+    </property>
+    <property name="windowTitle">
+      <string>ECC Cipher</string>
+    </property>
+    <widget class="QWidget" name="centralwidget">
+      <widget class="QLabel" name="lbl_title">
+        <property name="geometry">
+          <rect>
+            <x>105</x>
+            <y>12</y>
+            <width>180</width>
+            <height>32</height>
+          </rect>
+        </property>
+        <property name="text">
+          <string>ECC CIPHER</string>
+        </property>
+        <property name="font">
+          <font>
+            <pointsize>16</pointsize>
+            <bold>true</bold>
+          </font>
+        </property>
+        <property name="alignment">
+          <set>Qt::AlignCenter</set>
+        </property>
+      </widget>
+      <widget class="QPushButton" name="btn_gen_keys">
+        <property name="geometry">
+          <rect>
+            <x>288</x>
+            <y>16</y>
+            <width>105</width>
+            <height>25</height>
+          </rect>
+        </property>
+        <property name="text">
+          <string>Generate Keys</string>
+        </property>
+      </widget>
+      <widget class="QLabel" name="lbl_info">
+        <property name="geometry">
+          <rect>
+            <x>18</x>
+            <y>60</y>
+            <width>90</width>
+            <height>25</height>
+          </rect>
+        </property>
+        <property name="text">
+          <string>Information:</string>
+        </property>
+      </widget>
+      <widget class="QTextEdit" name="txt_info">
+        <property name="geometry">
+          <rect>
+            <x>110</x>
+            <y>60</y>
+            <width>370</width>
+            <height>78</height>
+          </rect>
+        </property>
+      </widget>
+      <widget class="QLabel" name="lbl_sign">
+        <property name="geometry">
+          <rect>
+            <x>18</x>
+            <y>150</y>
+            <width>90</width>
+            <height>25</height>
+          </rect>
+        </property>
+        <property name="text">
+          <string>Signature:</string>
+        </property>
+      </widget>
+      <widget class="QTextEdit" name="txt_sign">
+        <property name="geometry">
+          <rect>
+            <x>110</x>
+            <y>150</y>
+            <width>370</width>
+            <height>78</height>
+          </rect>
+        </property>
+      </widget>
+      <widget class="QPushButton" name="btn_sign">
+        <property name="geometry">
+          <rect>
+            <x>165</x>
+            <y>250</y>
+            <width>90</width>
+            <height>28</height>
+          </rect>
+        </property>
+        <property name="text">
+          <string>Sign</string>
+        </property>
+      </widget>
+      <widget class="QPushButton" name="btn_verify">
+        <property name="geometry">
+          <rect>
+            <x>340</x>
+            <y>250</y>
+            <width>90</width>
+            <height>28</height>
+          </rect>
+        </property>
+        <property name="text">
+          <string>Verify</string>
+        </property>
+      </widget>
+    </widget>
+  </widget>
+  <resources />
+  <connections />
+</ui>
