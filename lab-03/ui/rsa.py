@@ -1,0 +1,90 @@
+from PyQt5 import QtCore, QtGui, QtWidgets
+
+import os
+
+os.environ['QT_QPA_PLATFORM_PLUGIN_PATH'] = os.path.abspath(
+    os.path.join(os.path.dirname(__file__), '..', 'platforms')
+)
+
+
+class Ui_MainWindow(object):
+    def setupUi(self, MainWindow):
+        MainWindow.setObjectName("MainWindow")
+        MainWindow.resize(920, 310)
+        self.centralwidget = QtWidgets.QWidget(MainWindow)
+        self.centralwidget.setObjectName("centralwidget")
+        self.lbl_title = QtWidgets.QLabel(self.centralwidget)
+        self.lbl_title.setGeometry(QtCore.QRect(350, 10, 150, 30))
+        font = QtGui.QFont()
+        font.setPointSize(16)
+        font.setBold(True)
+        self.lbl_title.setFont(font)
+        self.lbl_title.setAlignment(QtCore.Qt.AlignCenter)
+        self.lbl_title.setObjectName("lbl_title")
+        self.btn_gen_keys = QtWidgets.QPushButton(self.centralwidget)
+        self.btn_gen_keys.setGeometry(QtCore.QRect(515, 12, 110, 28))
+        self.btn_gen_keys.setObjectName("btn_gen_keys")
+        self.lbl_plain = QtWidgets.QLabel(self.centralwidget)
+        self.lbl_plain.setGeometry(QtCore.QRect(15, 55, 85, 25))
+        self.lbl_plain.setObjectName("lbl_plain")
+        self.txt_plain_text = QtWidgets.QTextEdit(self.centralwidget)
+        self.txt_plain_text.setGeometry(QtCore.QRect(105, 55, 320, 74))
+        self.txt_plain_text.setObjectName("txt_plain_text")
+        self.lbl_cipher = QtWidgets.QLabel(self.centralwidget)
+        self.lbl_cipher.setGeometry(QtCore.QRect(15, 140, 85, 25))
+        self.lbl_cipher.setObjectName("lbl_cipher")
+        self.txt_cipher_text = QtWidgets.QTextEdit(self.centralwidget)
+        self.txt_cipher_text.setGeometry(QtCore.QRect(105, 140, 320, 74))
+        self.txt_cipher_text.setObjectName("txt_cipher_text")
+        self.lbl_info = QtWidgets.QLabel(self.centralwidget)
+        self.lbl_info.setGeometry(QtCore.QRect(475, 55, 85, 25))
+        self.lbl_info.setObjectName("lbl_info")
+        self.txt_info = QtWidgets.QTextEdit(self.centralwidget)
+        self.txt_info.setGeometry(QtCore.QRect(565, 55, 320, 74))
+        self.txt_info.setObjectName("txt_info")
+        self.lbl_sign = QtWidgets.QLabel(self.centralwidget)
+        self.lbl_sign.setGeometry(QtCore.QRect(475, 140, 85, 25))
+        self.lbl_sign.setObjectName("lbl_sign")
+        self.txt_sign = QtWidgets.QTextEdit(self.centralwidget)
+        self.txt_sign.setGeometry(QtCore.QRect(565, 140, 320, 74))
+        self.txt_sign.setObjectName("txt_sign")
+        self.btn_encrypt = QtWidgets.QPushButton(self.centralwidget)
+        self.btn_encrypt.setGeometry(QtCore.QRect(150, 235, 90, 30))
+        self.btn_encrypt.setObjectName("btn_encrypt")
+        self.btn_decrypt = QtWidgets.QPushButton(self.centralwidget)
+        self.btn_decrypt.setGeometry(QtCore.QRect(305, 235, 90, 30))
+        self.btn_decrypt.setObjectName("btn_decrypt")
+        self.btn_sign = QtWidgets.QPushButton(self.centralwidget)
+        self.btn_sign.setGeometry(QtCore.QRect(610, 235, 90, 30))
+        self.btn_sign.setObjectName("btn_sign")
+        self.btn_verify = QtWidgets.QPushButton(self.centralwidget)
+        self.btn_verify.setGeometry(QtCore.QRect(765, 235, 90, 30))
+        self.btn_verify.setObjectName("btn_verify")
+        MainWindow.setCentralWidget(self.centralwidget)
+
+        self.retranslateUi(MainWindow)
+        QtCore.QMetaObject.connectSlotsByName(MainWindow)
+
+    def retranslateUi(self, MainWindow):
+        _translate = QtCore.QCoreApplication.translate
+        MainWindow.setWindowTitle(_translate("MainWindow", "RSA Cipher"))
+        self.lbl_title.setText(_translate("MainWindow", "RSA CIPHER"))
+        self.btn_gen_keys.setText(_translate("MainWindow", "Generate Keys"))
+        self.lbl_plain.setText(_translate("MainWindow", "Plain Text:"))
+        self.lbl_cipher.setText(_translate("MainWindow", "CipherText:"))
+        self.lbl_info.setText(_translate("MainWindow", "Information:"))
+        self.lbl_sign.setText(_translate("MainWindow", "Signature:"))
+        self.btn_encrypt.setText(_translate("MainWindow", "Encrypt"))
+        self.btn_decrypt.setText(_translate("MainWindow", "Decrypt"))
+        self.btn_sign.setText(_translate("MainWindow", "Sign"))
+        self.btn_verify.setText(_translate("MainWindow", "Verify"))
+
+
+if __name__ == "__main__":
+    import sys
+    app = QtWidgets.QApplication(sys.argv)
+    MainWindow = QtWidgets.QMainWindow()
+    ui = Ui_MainWindow()
+    ui.setupUi(MainWindow)
+    MainWindow.show()
+    sys.exit(app.exec_())
