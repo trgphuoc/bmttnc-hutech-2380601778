@@ -1,0 +1,5 @@
+# Generate the local TLS pair with make-cert.bat.
+/ssl/certificates/server-key.key
+/ssl/certificates/server-cert.crt
+__pycache__/
+*.pyc
